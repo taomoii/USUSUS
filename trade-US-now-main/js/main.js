@@ -100,6 +100,18 @@ var slickFunction = {
 				speed: 500,
 				adaptiveHeight: true,
             },
+            slickOptions5: {
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                pauseOnHover: false,
+                arrows: false,
+                dots: true,
+                infinite: true,
+                autoplaySpeed: 5000,
+                speed: 500,
+                adaptiveHeight: true,
+            },
             subTabIndex: 0, // 0表示ETF, 1表示個股
         };
     },
@@ -812,12 +824,20 @@ const app = Vue.createApp({
             });
         },
 
-        // 滾動到指定元素
+                // 滾動到指定元素
         scrollToElement(elementId) {
             const element = document.getElementById(elementId);
             if (element) {
                 element.scrollIntoView({behavior: "smooth", block: "start", inline: "nearest"});
             }
+        },
+
+        handleAdBanner2Breakpoint(event, slick, breakpoint) {
+            this.$nextTick(() => {
+                if (this.$refs.slickAdBanner2 && this.$refs.slickAdBanner2.reSlick) {
+                    this.$refs.slickAdBanner2.reSlick();
+                }
+            });
         }
     },
     watch: {
