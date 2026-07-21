@@ -8603,14 +8603,12 @@ code {
 }
 
 .adBanner2-grid {
-    display: -webkit-box;
-    display: -ms-flexbox;
     display: flex;
     flex-wrap: wrap;
     -webkit-box-align: end;
     -ms-flex-align: end;
     align-items: end;
-    gap: 10px;
+    gap: 0 10px;
 }
 
 .adBanner2-grid .adBanner2-img {
